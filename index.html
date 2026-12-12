@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نسق | نظام إدارة البقالة — نسخة تجريبية</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5.0.18/800.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#081226;--s1:#0d1a33;--s2:#13223f;--ln:#20335a;--tx:#eef3fb;--mu:#8fa0bf;--ac:#00BEAA;--gd:#F5BE28;--dn:#ff5d6c;--ok:#2fd17a;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.app{display:flex;min-height:100vh}
+aside{width:230px;background:var(--s1);border-left:1px solid var(--ln);padding:18px 12px;position:sticky;top:0;height:100vh;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;border-bottom:1px solid var(--ln);margin-bottom:12px}
+.logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,var(--ac),#0a7f73);display:grid;place-items:center;font-weight:800;font-size:20px;color:#04201c;position:relative}
+.logo:after{content:"";position:absolute;top:5px;left:50%;width:7px;height:7px;background:var(--gd);transform:translateX(-50%) rotate(45deg)}
+.brand b{font-size:17px;display:block}.brand small{color:var(--mu);font-size:11px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:10px;color:var(--mu);font-weight:700;margin-bottom:3px;transition:.15s}
+nav button:hover{background:var(--s2);color:var(--tx)}
+nav button.on{background:rgba(0,190,170,.13);color:var(--ac)}
+nav i{font-style:normal;width:22px;text-align:center}
+.demo{margin-top:20px;padding:12px;border-radius:12px;background:rgba(245,190,40,.1);border:1px dashed var(--gd);font-size:12px;color:#f8d978;line-height:1.7}
+main{flex:1;padding:22px 26px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px;flex-wrap:wrap}
+.top h1{font-size:22px;font-weight:800}.top p{color:var(--mu);font-size:13px}
+.pill{padding:7px 14px;border-radius:30px;background:var(--s2);border:1px solid var(--ln);font-size:12px;color:var(--mu)}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:2fr 1fr}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);padding:16px}
+.kpi small{color:var(--mu);font-size:12px}.kpi b{display:block;font-size:24px;font-weight:800;margin-top:4px}.kpi span{font-size:12px;color:var(--ok)}
+.kpi.g b{color:var(--gd)}.kpi.t b{color:var(--ac)}
+h3{font-size:15px;margin-bottom:12px;font-weight:800}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--ln);font-size:13px}th{color:var(--mu);font-weight:700;font-size:12px}
+.tag{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}.tag.r{background:rgba(255,93,108,.15);color:var(--dn)}.tag.y{background:rgba(245,190,40,.15);color:var(--gd)}.tag.g{background:rgba(47,209,122,.15);color:var(--ok)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:10px;background:var(--s2);border:1px solid var(--ln);font-weight:700}
+.btn.p{background:var(--ac);color:#04201c;border-color:var(--ac)}.btn.gd{background:var(--gd);color:#2a1d00;border-color:var(--gd)}
+input,select{background:var(--s2);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;width:100%;outline:none}input:focus{border-color:var(--ac)}
+.pos{display:grid;grid-template-columns:1fr 360px;gap:14px}
+.cats{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.cats button{padding:7px 14px;border-radius:20px;background:var(--s2);border:1px solid var(--ln);font-size:12px;font-weight:700}.cats button.on{background:var(--ac);color:#04201c}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.prod{background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:12px;text-align:center;transition:.15s}.prod:hover{border-color:var(--ac);transform:translateY(-2px)}
+.prod .e{font-size:30px}.prod b{display:block;font-size:13px;margin:4px 0}.prod span{color:var(--gd);font-weight:800}.prod small{display:block;color:var(--mu);font-size:11px}
+.cart{display:flex;flex-direction:column}.cart .items{flex:1;min-height:200px;max-height:360px;overflow:auto}
+.ci{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--ln)}.ci .n{flex:1}.ci .n small{color:var(--mu);display:block;font-size:11px}
+.q{display:flex;align-items:center;gap:6px}.q button{width:26px;height:26px;border-radius:7px;background:var(--s2);border:1px solid var(--ln);font-weight:800}
+.tot{border-top:1px dashed var(--ln);padding-top:12px;margin-top:10px}.tot div{display:flex;justify-content:space-between;margin:4px 0;color:var(--mu)}.tot .big{font-size:22px;color:var(--tx);font-weight:800}.tot .big span{color:var(--gd)}
+.pay{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:10px 0}.pay button{padding:9px;border-radius:9px;background:var(--s2);border:1px solid var(--ln);font-size:12px;font-weight:700}.pay button.on{border-color:var(--ac);color:var(--ac)}
+.view{display:none}.view.on{display:block;animation:f .3s}
+@keyframes f{from{opacity:0;transform:translateY(8px)}}
+.alert{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--s2);margin-bottom:8px;font-size:13px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;place-items:center;z-index:9}.modal.on{display:grid}
+.rc{background:#fff;color:#111;width:300px;padding:18px;border-radius:8px;font-size:12px;font-family:Cairo}.rc h4{text-align:center;font-size:16px}.rc .c{text-align:center;color:#666;margin-bottom:8px}.rc table td,.rc table th{color:#111;border-color:#ddd;padding:5px 2px;font-size:12px}
+.toast{position:fixed;bottom:20px;left:20px;background:var(--ac);color:#04201c;padding:12px 18px;border-radius:10px;font-weight:800;display:none;z-index:10}
+.mb{display:none}
+@media(max-width:900px){aside{position:fixed;right:-240px;z-index:8;transition:.25s}aside.on{right:0}.mb{display:inline-flex}.g4{grid-template-columns:1fr 1fr}.g2,.pos{grid-template-columns:1fr}main{padding:16px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+ <div class="brand"><div class="logo">ن</div><div><b>نسق | بقالة</b><small>نظام إدارة البقالة</small></div></div>
+ <nav id="nav">
+  <button class="on" data-v="dash"><i>📊</i>لوحة التحكم</button>
+  <button data-v="pos"><i>🛒</i>الكاشير</button>
+  <button data-v="stock"><i>📦</i>المخزون</button>
+  <button data-v="debt"><i>📒</i>الدفتر والديون</button>
+  <button data-v="sup"><i>🚚</i>الموردين</button>
+  <button data-v="rep"><i>📈</i>التقارير</button>
+ </nav>
+ <div class="demo">✨ نسخة تجريبية للتجربة<br>جرّب البيع من الكاشير وشوف المخزون والتقارير تتحدّث مباشرة.<br><b>نسق — 93332901</b></div>
+</aside>
+<main>
+ <div class="top"><div><button class="btn mb" onclick="side.classList.toggle('on')">☰</button> <h1 id="ttl" style="display:inline">لوحة التحكم</h1><p id="dt"></p></div><span class="pill">👤 المدير — الفرع الرئيسي</span></div>
+
+ <section class="view on" id="dash">
+  <div class="grid g4">
+   <div class="card kpi g"><small>مبيعات اليوم</small><b id="k1"></b><span>▲ 12% عن أمس</span></div>
+   <div class="card kpi t"><small>عدد الفواتير</small><b id="k2"></b><span>▲ 8%</span></div>
+   <div class="card kpi"><small>صافي الربح اليوم</small><b id="k3"></b><span>▲ 9%</span></div>
+   <div class="card kpi"><small>ديون عند الزبائن</small><b id="k4" style="color:var(--dn)"></b><span style="color:var(--mu)">في الدفتر</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+   <div class="card"><h3>مبيعات آخر 7 أيام (ر.ع)</h3><canvas id="ch1" height="110"></canvas></div>
+   <div class="card"><h3>⚠️ تنبيهات المخزون</h3><div id="alerts"></div></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>آخر الفواتير</h3><table><thead><tr><th>رقم</th><th>الوقت</th><th>الأصناف</th><th>الدفع</th><th>المبلغ</th></tr></thead><tbody id="inv"></tbody></table></div>
+ </section>
+
+ <section class="view" id="pos">
+  <div class="pos">
+   <div class="card">
+    <input id="bc" placeholder="🔍 امسح الباركود أو اكتب اسم المنتج…" oninput="drawProds()">
+    <div class="cats" id="cats"></div>
+    <div class="prods" id="prods"></div>
+   </div>
+   <div class="card cart">
+    <h3>🧾 الفاتورة الحالية</h3>
+    <div class="items" id="cart"></div>
+    <div class="tot"><div><span>عدد الأصناف</span><span id="cn">0</span></div><div class="big"><span>الإجمالي</span><span id="ct">0.000 ر.ع</span></div></div>
+    <div class="pay" id="pay"><button class="on">💵 كاش</button><button>💳 بطاقة</button><button>📒 دين</button></div>
+    <select id="cus" style="display:none;margin-bottom:8px"></select>
+    <button class="btn p" style="justify-content:center;padding:13px" onclick="checkout()">✔ إتمام البيع وطباعة الفاتورة</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="stock">
+  <div class="card"><h3>📦 المخزون — يتحدّث تلقائيًا مع كل بيع</h3><table><thead><tr><th>المنتج</th><th>الباركود</th><th>الكمية</th><th>سعر الشراء</th><th>سعر البيع</th><th>الصلاحية</th><th>الحالة</th></tr></thead><tbody id="stb"></tbody></table></div>
+ </section>
+
+ <section class="view" id="debt">
+  <div class="card"><h3>📒 دفتر الديون (الآجل)</h3><table><thead><tr><th>الزبون</th><th>الجوال</th><th>آخر شراء</th><th>المبلغ المستحق</th><th></th></tr></thead><tbody id="dbt"></tbody></table></div>
+ </section>
+
+ <section class="view" id="sup">
+  <div class="card"><h3>🚚 الموردين</h3><table><thead><tr><th>المورد</th><th>الأصناف</th><th>آخر توريد</th><th>المستحق له</th><th>الحالة</th></tr></thead><tbody id="spb"></tbody></table></div>
+ </section>
+
+ <section class="view" id="rep">
+  <div class="grid g4">
+   <div class="card kpi g"><small>مبيعات الشهر</small><b>4,862 ر.ع</b><span>▲ 15%</span></div>
+   <div class="card kpi t"><small>صافي ربح الشهر</small><b>1,138 ر.ع</b><span>▲ 11%</span></div>
+   <div class="card kpi"><small>متوسط الفاتورة</small><b>3.420 ر.ع</b><span>▲ 4%</span></div>
+   <div class="card kpi"><small>أكثر صنف مبيعًا</small><b style="font-size:18px">ماء أكوا 1.5ل</b><span>612 وحدة</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+   <div class="card"><h3>المبيعات حسب القسم</h3><canvas id="ch2" height="120"></canvas></div>
+   <div class="card"><h3>طرق الدفع</h3><canvas id="ch3" height="200"></canvas></div>
+  </div>
+ </section>
+</main>
+</div>
+<div class="modal" id="md" onclick="this.classList.remove('on')"><div class="rc" id="rc"></div></div>
+<div class="toast" id="tst"></div>
+<script>
+const O=n=>n.toFixed(3)+' ر.ع';
+const P=[
+{id:1,n:'ماء أكوا 1.5ل',e:'💧',c:'مشروبات',p:.150,b:.090,q:240,x:'2027-09',bc:'6291100001'},
+{id:2,n:'حليب المراعي 1ل',e:'🥛',c:'ألبان',p:.550,b:.430,q:18,x:'2026-12-16',bc:'6281007001'},
+{id:3,n:'خبز عربي',e:'🫓',c:'مخبوزات',p:.300,b:.200,q:7,x:'2026-12-14',bc:'6290001002'},
+{id:4,n:'أرز بسمتي 5كغ',e:'🍚',c:'مواد غذائية',p:4.200,b:3.500,q:26,x:'2027-08',bc:'8901001005'},
+{id:5,n:'زيت دوار الشمس 1.8ل',e:'🫗',c:'مواد غذائية',p:1.650,b:1.300,q:31,x:'2027-05',bc:'6291002018'},
+{id:6,n:'بيض 30 حبة',e:'🥚',c:'ألبان',p:1.800,b:1.450,q:12,x:'2026-12-25',bc:'6290300030'},
+{id:7,n:'بيبسي علبة',e:'🥤',c:'مشروبات',p:.200,b:.120,q:180,x:'2027-03',bc:'6290101333'},
+{id:8,n:'شيبس عمان',e:'🍟',c:'سناكات',p:.100,b:.060,q:5,x:'2027-02',bc:'6291003100'},
+{id:9,n:'لبن رايب 2ل',e:'🍶',c:'ألبان',p:1.100,b:.850,q:22,x:'2026-12-15',bc:'6281007222'},
+{id:10,n:'شاي أحمد 100 كيس',e:'🍵',c:'مواد غذائية',p:1.250,b:.950,q:40,x:'2028-01',bc:'0549100100'},
+{id:11,n:'سكر 2كغ',e:'🧂',c:'مواد غذائية',p:.850,b:.650,q:35,x:'2028-06',bc:'6291004002'},
+{id:12,n:'منظف فيري',e:'🧴',c:'منظفات',p:.950,b:.700,q:16,x:'2028-12',bc:'8001090111'},
+{id:13,n:'مناديل فاين',e:'🧻',c:'منظفات',p:.750,b:.550,q:28,x:'2029-01',bc:'6281030111'},
+{id:14,n:'شوكولاتة جالكسي',e:'🍫',c:'سناكات',p:.350,b:.230,q:64,x:'2027-04',bc:'5000159111'},
+{id:15,n:'عصير مزارع 1ل',e:'🧃',c:'مشروبات',p:.600,b:.420,q:3,x:'2027-01',bc:'6291005001'},
+{id:16,n:'جبنة كرافت',e:'🧀',c:'ألبان',p:1.350,b:1.050,q:14,x:'2027-02',bc:'6281026001'}];
+const D=[{n:'أبو سالم',t:'9xxx 1123',d:'أمس',a:12.450},{n:'أم محمد',t:'9xxx 7741',d:'اليوم',a:6.300},{n:'خالد البلوشي',t:'7xxx 2210',d:'قبل 3 أيام',a:18.900},{n:'سعيد الحارثي',t:'9xxx 0094',d:'قبل أسبوع',a:4.150}];
+const S=[{n:'شركة المراعي',i:'ألبان وعصائر',d:'10 ديسمبر',a:142.500,s:'y'},{n:'مزون للمواد الغذائية',i:'أرز، سكر، زيت',d:'8 ديسمبر',a:0,s:'g'},{n:'مخابز الشرق',i:'خبز ومعجنات',d:'اليوم',a:18.000,s:'y'},{n:'الوكيل للمشروبات',i:'مياه وغازيات',d:'5 ديسمبر',a:96.750,s:'r'}];
+let inv=[{id:1048,t:'08:12 م',n:6,p:'كاش',a:4.350},{id:1047,t:'07:58 م',n:2,p:'بطاقة',a:5.850},{id:1046,t:'07:40 م',n:9,p:'دين',a:7.200},{id:1045,t:'07:21 م',n:3,p:'كاش',a:1.150}];
+let sales=186.4,cnt=54,profit=41.7,cart=[],cat='الكل',pm='كاش';
+const $=i=>document.getElementById(i);
+$('dt').textContent=new Date().toLocaleDateString('ar-OM',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const titles={dash:'لوحة التحكم',pos:'الكاشير',stock:'المخزون',debt:'الدفتر والديون',sup:'الموردين',rep:'التقارير'};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x==b));document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==b.dataset.v));$('ttl').textContent=titles[b.dataset.v];side.classList.remove('on')};
+function days(x){return Math.round((new Date(x)-new Date())/864e5)}
+function status(p){const d=days(p.x);if(p.q<=8)return['r','قارب يخلص'];if(d<=4)return['y','صلاحية قريبة'];return['g','متوفر']}
+function dash(){$('k1').textContent=O(sales);$('k2').textContent=cnt;$('k3').textContent=O(profit);$('k4').textContent=O(D.reduce((s,d)=>s+d.a,0));
+$('alerts').innerHTML=P.filter(p=>status(p)[0]!='g').map(p=>{const s=status(p);return`<div class="alert">${p.e}<div style="flex:1"><b>${p.n}</b><br><small style="color:var(--mu)">${s[0]=='r'?'باقي '+p.q+' فقط — اطلب من المورد':'تنتهي '+p.x}</small></div><span class="tag ${s[0]}">${s[1]}</span></div>`}).join('');
+$('inv').innerHTML=inv.slice(0,6).map(i=>`<tr><td>#${i.id}</td><td>${i.t}</td><td>${i.n}</td><td>${i.p}</td><td><b>${O(i.a)}</b></td></tr>`).join('')}
+function drawCats(){const c=['الكل',...new Set(P.map(p=>p.c))];$('cats').innerHTML=c.map(x=>`<button class="${x==cat?'on':''}" onclick="cat='${x}';drawCats();drawProds()">${x}</button>`).join('')}
+function drawProds(){const q=$('bc').value.trim();$('prods').innerHTML=P.filter(p=>(cat=='الكل'||p.c==cat)&&(!q||p.n.includes(q)||p.bc.includes(q))).map(p=>`<button class="prod" onclick="add(${p.id})"><div class="e">${p.e}</div><b>${p.n}</b><span>${p.p.toFixed(3)}</span><small>متوفر: ${p.q}</small></button>`).join('')}
+$('bc').onkeydown=e=>{if(e.key=='Enter'){const p=P.find(p=>p.bc==$('bc').value.trim());if(p){add(p.id);$('bc').value='';drawProds()}}};
+function add(id){const p=P.find(x=>x.id==id);if(p.q<=0)return toast('نفد من المخزون');const c=cart.find(x=>x.id==id);c?c.k++:cart.push({id,k:1});drawCart()}
+function qty(id,d){const c=cart.find(x=>x.id==id);c.k+=d;if(c.k<=0)cart=cart.filter(x=>x!=c);drawCart()}
+function drawCart(){$('cart').innerHTML=cart.length?cart.map(c=>{const p=P.find(x=>x.id==c.id);return`<div class="ci"><span style="font-size:22px">${p.e}</span><div class="n"><b>${p.n}</b><small>${p.p.toFixed(3)} × ${c.k}</small></div><div class="q"><button onclick="qty(${c.id},-1)">−</button>${c.k}<button onclick="qty(${c.id},1)">+</button></div></div>`}).join(''):'<p style="color:var(--mu);text-align:center;padding:40px 0">اضغط على منتج أو امسح الباركود</p>';
+$('cn').textContent=cart.reduce((s,c)=>s+c.k,0);$('ct').textContent=O(total())}
+function total(){return cart.reduce((s,c)=>s+P.find(x=>x.id==c.id).p*c.k,0)}
+$('pay').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('pay').children].forEach(x=>x.classList.toggle('on',x==b));pm=b.textContent.slice(2).trim();$('cus').style.display=pm=='دين'?'block':'none'};
+$('cus').innerHTML=D.map((d,i)=>`<option value="${i}">${d.n}</option>`).join('');
+function checkout(){if(!cart.length)return toast('الفاتورة فاضية');const t=total(),id=inv[0].id+1,now=new Date().toLocaleTimeString('ar-OM',{hour:'2-digit',minute:'2-digit'});let pr=0;
+const rows=cart.map(c=>{const p=P.find(x=>x.id==c.id);p.q-=c.k;pr+=(p.p-p.b)*c.k;return`<tr><td>${p.n}</td><td>${c.k}</td><td>${(p.p*c.k).toFixed(3)}</td></tr>`}).join('');
+sales+=t;cnt++;profit+=pr;inv.unshift({id,t:now,n:cart.reduce((s,c)=>s+c.k,0),p:pm,a:t});if(pm=='دين'){const d=D[$('cus').value];d.a+=t;d.d='اليوم'}
+$('rc').innerHTML=`<h4>🛒 بقالة النموذج</h4><div class="c">فاتورة #${id} — ${now}<br>الدفع: ${pm}</div><table><tr><th>الصنف</th><th>ك</th><th>المبلغ</th></tr>${rows}</table><h4 style="margin-top:10px">الإجمالي: ${O(t)}</h4><div class="c" style="margin-top:8px">شكرًا لزيارتكم 🌟<br><small>نظام نسق — 93332901</small></div>`;
+$('md').classList.add('on');cart=[];drawCart();drawProds();dash();stock();debt();toast('✔ تم البيع وتحديث المخزون')}
+function stock(){$('stb').innerHTML=P.map(p=>{const s=status(p);return`<tr><td>${p.e} ${p.n}</td><td>${p.bc}</td><td><b>${p.q}</b></td><td>${p.b.toFixed(3)}</td><td>${p.p.toFixed(3)}</td><td>${p.x}</td><td><span class="tag ${s[0]}">${s[1]}</span></td></tr>`}).join('')}
+function debt(){$('dbt').innerHTML=D.map((d,i)=>`<tr><td><b>${d.n}</b></td><td>${d.t}</td><td>${d.d}</td><td style="color:var(--dn);font-weight:800">${O(d.a)}</td><td><button class="btn" onclick="D[${i}].a=0;debt();dash();toast('تم تسجيل السداد')">✔ سداد</button> <button class="btn" onclick="toast('تم إرسال تذكير واتساب للزبون')">💬 تذكير</button></td></tr>`).join('')}
+$('spb').innerHTML=S.map(s=>`<tr><td><b>${s.n}</b></td><td>${s.i}</td><td>${s.d}</td><td>${O(s.a)}</td><td><span class="tag ${s.s}">${s.s=='g'?'مسدّد':s.s=='y'?'مستحق قريبًا':'متأخر'}</span></td></tr>`).join('');
+function toast(m){const t=$('tst');t.textContent=m;t.style.display='block';clearTimeout(t._);t._=setTimeout(()=>t.style.display='none',2200)}
+Chart.defaults.color='#8fa0bf';Chart.defaults.font.family='Cairo';Chart.defaults.borderColor='#20335a';
+new Chart($('ch1'),{type:'bar',data:{labels:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],datasets:[{data:[152,141,168,159,214,236,186],backgroundColor:'#00BEAA',borderRadius:6}]},options:{plugins:{legend:{display:false}}}});
+new Chart($('ch2'),{type:'bar',data:{labels:['مواد غذائية','مشروبات','ألبان','سناكات','منظفات','مخبوزات'],datasets:[{data:[1640,1120,980,520,380,222],backgroundColor:['#00BEAA','#F5BE28','#18a7ff','#ff8a5c','#9b7bff','#2fd17a'],borderRadius:6}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}});
+new Chart($('ch3'),{type:'doughnut',data:{labels:['كاش','بطاقة','دين'],datasets:[{data:[58,31,11],backgroundColor:['#00BEAA','#F5BE28','#ff5d6c'],borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}}}});
+dash();drawCats();drawProds();drawCart();stock();debt();
+</script>
+</body>
+</html>
