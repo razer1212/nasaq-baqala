@@ -57,6 +57,15 @@ input,select{background:var(--s2);border:1px solid var(--ln);border-radius:10px;
 .toast{position:fixed;bottom:20px;left:20px;background:var(--ac);color:#04201c;padding:12px 18px;border-radius:10px;font-weight:800;display:none;z-index:10}
 .mb{display:none}
 @media(max-width:900px){aside{position:fixed;right:-240px;z-index:8;transition:.25s}aside.on{right:0}.mb{display:inline-flex}.g4{grid-template-columns:1fr 1fr}.g2,.pos{grid-template-columns:1fr}main{padding:16px}}
+
+.tour{position:fixed;inset:0;background:rgba(4,10,22,.78);z-index:20;display:grid;place-items:center}
+.tbox{background:var(--s1);border:1px solid var(--ac);border-radius:18px;width:min(440px,92vw);padding:24px;text-align:center;box-shadow:0 20px 60px rgba(0,190,170,.25)}
+.tbox .ic{font-size:46px}.tbox h2{font-size:20px;margin:8px 0}.tbox p{color:var(--mu);line-height:1.9;font-size:14px}
+.dots{display:flex;gap:6px;justify-content:center;margin:14px 0}.dots i{width:8px;height:8px;border-radius:50%;background:var(--ln)}.dots i.on{background:var(--gd);width:22px;border-radius:5px}
+.tb{display:flex;gap:8px;justify-content:center}
+.hint{background:rgba(0,190,170,.1);border:1px dashed var(--ac);border-radius:12px;padding:10px 14px;margin-bottom:14px;font-size:13px;line-height:1.8;color:#bdf3ec}
+.hint b{color:var(--gd)}
+.fab{position:fixed;bottom:20px;right:20px;z-index:7;box-shadow:0 8px 24px rgba(245,190,40,.35)}
 </style>
 </head>
 <body>
@@ -77,6 +86,7 @@ input,select{background:var(--s2);border:1px solid var(--ln);border-radius:10px;
  <div class="top"><div><button class="btn mb" onclick="side.classList.toggle('on')">☰</button> <h1 id="ttl" style="display:inline">لوحة التحكم</h1><p id="dt"></p></div><span class="pill">👤 المدير — الفرع الرئيسي</span></div>
 
  <section class="view on" id="dash">
+  <div class="hint">👋 <b>هذي لوحة التحكم:</b> أول ما تفتح الجوال تشوف مبيعات اليوم، الربح، الديون، والمنتجات اللي قربت تخلص أو قربت صلاحيتها — بدون ما تحسب شي بيدك.</div>
   <div class="grid g4">
    <div class="card kpi g"><small>مبيعات اليوم</small><b id="k1"></b><span>▲ 12% عن أمس</span></div>
    <div class="card kpi t"><small>عدد الفواتير</small><b id="k2"></b><span>▲ 8%</span></div>
@@ -91,6 +101,7 @@ input,select{background:var(--s2);border:1px solid var(--ln);border-radius:10px;
  </section>
 
  <section class="view" id="pos">
+  <div class="hint">🛒 <b>جرّب بنفسك:</b> اضغط على أي منتج (أو اكتب الباركود <b>6291100001</b> واضغط Enter) ← اختار طريقة الدفع ← "إتمام البيع". بتطلع الفاتورة، والمخزون والأرباح تتحدّث لحالها.</div>
   <div class="pos">
    <div class="card">
     <input id="bc" placeholder="🔍 امسح الباركود أو اكتب اسم المنتج…" oninput="drawProds()">
@@ -109,18 +120,22 @@ input,select{background:var(--s2);border:1px solid var(--ln);border-radius:10px;
  </section>
 
  <section class="view" id="stock">
+  <div class="hint">📦 <b>المخزون:</b> كل بيع ينقص الكمية تلقائيًا. <span class="tag r">قارب يخلص</span> = اطلب من المورد، <span class="tag y">صلاحية قريبة</span> = اعرضه بخصم قبل ما يخرب.</div>
   <div class="card"><h3>📦 المخزون — يتحدّث تلقائيًا مع كل بيع</h3><table><thead><tr><th>المنتج</th><th>الباركود</th><th>الكمية</th><th>سعر الشراء</th><th>سعر البيع</th><th>الصلاحية</th><th>الحالة</th></tr></thead><tbody id="stb"></tbody></table></div>
  </section>
 
  <section class="view" id="debt">
+  <div class="hint">📒 <b>بدل الدفتر الورقي:</b> كل زبون يشتري بالدين ينضاف هنا مع المبلغ. زر "تذكير" يرسل له رسالة واتساب، وزر "سداد" يصفّر حسابه.</div>
   <div class="card"><h3>📒 دفتر الديون (الآجل)</h3><table><thead><tr><th>الزبون</th><th>الجوال</th><th>آخر شراء</th><th>المبلغ المستحق</th><th></th></tr></thead><tbody id="dbt"></tbody></table></div>
  </section>
 
  <section class="view" id="sup">
+  <div class="hint">🚚 <b>الموردين:</b> تعرف كم عليك لكل مورد ومين متأخر — ما تنسى دفعة ولا تدفع مرتين.</div>
   <div class="card"><h3>🚚 الموردين</h3><table><thead><tr><th>المورد</th><th>الأصناف</th><th>آخر توريد</th><th>المستحق له</th><th>الحالة</th></tr></thead><tbody id="spb"></tbody></table></div>
  </section>
 
  <section class="view" id="rep">
+  <div class="hint">📈 <b>التقارير:</b> ربحك الصافي بالشهر، أكثر صنف يبيع، وأي قسم يجيب فلوس أكثر — عشان تعرف وش تزيد ووش توقف.</div>
   <div class="grid g4">
    <div class="card kpi g"><small>مبيعات الشهر</small><b>4,862 ر.ع</b><span>▲ 15%</span></div>
    <div class="card kpi t"><small>صافي ربح الشهر</small><b>1,138 ر.ع</b><span>▲ 11%</span></div>
@@ -134,6 +149,8 @@ input,select{background:var(--s2);border:1px solid var(--ln);border-radius:10px;
  </section>
 </main>
 </div>
+<button class="btn gd fab" onclick="demo()">▶ شوف عملية بيع تلقائية</button>
+<div class="tour" id="tour"><div class="tbox"><div class="ic" id="tic"></div><h2 id="th"></h2><p id="tp"></p><div class="dots" id="tdots"></div><div class="tb"><button class="btn" onclick="endTour()">تخطّي</button><button class="btn p" id="tn" onclick="nextT()">التالي ←</button></div></div></div>
 <div class="modal" id="md" onclick="this.classList.remove('on')"><div class="rc" id="rc"></div></div>
 <div class="toast" id="tst"></div>
 <script>
@@ -191,6 +208,19 @@ Chart.defaults.color='#8fa0bf';Chart.defaults.font.family='Cairo';Chart.defaults
 new Chart($('ch1'),{type:'bar',data:{labels:['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],datasets:[{data:[152,141,168,159,214,236,186],backgroundColor:'#00BEAA',borderRadius:6}]},options:{plugins:{legend:{display:false}}}});
 new Chart($('ch2'),{type:'bar',data:{labels:['مواد غذائية','مشروبات','ألبان','سناكات','منظفات','مخبوزات'],datasets:[{data:[1640,1120,980,520,380,222],backgroundColor:['#00BEAA','#F5BE28','#18a7ff','#ff8a5c','#9b7bff','#2fd17a'],borderRadius:6}]},options:{indexAxis:'y',plugins:{legend:{display:false}}}});
 new Chart($('ch3'),{type:'doughnut',data:{labels:['كاش','بطاقة','دين'],datasets:[{data:[58,31,11],backgroundColor:['#00BEAA','#F5BE28','#ff5d6c'],borderWidth:0}]},options:{plugins:{legend:{position:'bottom'}}}});
+
+const T=[['🛒','أهلًا في نظام نسق للبقالة','هذي نسخة تجريبية تقدر تجربها بنفسك. خلّنا نوريك بسرعة وش يسوي لك النظام.'],
+['⚡','كاشير سريع','بيع بالباركود أو بضغطة، كاش أو بطاقة أو دين، والفاتورة تطلع فورًا.'],
+['📦','مخزون يحسب نفسه','كل منتج ينباع ينقص من المخزون تلقائيًا، وينبّهك قبل ما يخلص أو تخلص صلاحيته.'],
+['📒','وداعًا للدفتر الورقي','ديون الزبائن والموردين كلها مرتبة، وتذكير الزبون بالواتساب بضغطة.'],
+['📊','ربحك أول بأول','تقارير يومية وشهرية من جوالك، وين ما كنت.<br><b style="color:var(--gd)">جرّب الحين: افتح الكاشير وبيع أي منتج 👇</b>']];
+let ti=0;function drawT(){const t=T[ti];$('tic').textContent=t[0];$('th').textContent=t[1];$('tp').innerHTML=t[2];$('tdots').innerHTML=T.map((_,i)=>`<i class="${i==ti?'on':''}"></i>`).join('');$('tn').textContent=ti==T.length-1?'ابدأ التجربة ✔':'التالي ←'}
+function nextT(){ti<T.length-1?(ti++,drawT()):endTour()}
+function endTour(){$('tour').style.display='none';go('pos')}
+function go(v){document.querySelector(`nav button[data-v=${v}]`).click()}
+const sleep=m=>new Promise(r=>setTimeout(r,m));
+async function demo(){go('pos');cart=[];drawCart();toast('▶ عرض تلقائي: زبون يشتري…');for(const id of [1,1,2,4,14]){await sleep(650);add(id)}await sleep(900);checkout();await sleep(2600);$('md').classList.remove('on');go('stock');toast('📦 شوف المخزون نقص تلقائيًا');await sleep(3000);go('dash');toast('📊 والمبيعات والأرباح زادت')}
+drawT();
 dash();drawCats();drawProds();drawCart();stock();debt();
 </script>
 </body>
